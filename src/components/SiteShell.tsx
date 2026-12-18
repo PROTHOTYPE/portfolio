@@ -23,8 +23,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       />
 
       {/* Sticky Editorial Navigation */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#08080A]/80 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#08080A]/85 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
           {/* Brand identity adapts subtly to current model */}
           <Link
             href={isLab ? "/lab" : "/"}
@@ -53,44 +53,46 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           {/* Center Tactile Dual-Model Switcher */}
           <nav
             aria-label={locale === "pt" ? "Modelos do portfólio" : "Portfolio modes"}
-            className="flex items-center gap-1 p-1 rounded-full bg-[#121217] border border-white/[0.08]"
+            className="flex items-center gap-0.5 sm:gap-1 p-1 rounded-full bg-[#121217] border border-white/[0.08] shrink-0"
           >
             <Link
               href="/"
-              className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+              className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all duration-200 ${
                 !isLab
                   ? "bg-[#FF5E1A] text-white shadow-[0_0_20px_rgba(255,94,26,0.4)]"
                   : "text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]"
               }`}
             >
-              <Briefcase className="w-3.5 h-3.5 shrink-0" />
+              <Briefcase className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
               <span>{locale === "pt" ? "Engenharia" : "Engineering"}</span>
             </Link>
 
             <Link
               href="/lab"
-              className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+              className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all duration-200 ${
                 isLab
                   ? "bg-[#FF5E1A] text-white shadow-[0_0_20px_rgba(255,94,26,0.4)]"
                   : "text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]"
               }`}
             >
-              <FlaskConical className="w-3.5 h-3.5 shrink-0" />
-              <span>PROTHOTYPE Lab</span>
+              <FlaskConical className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <span>
+                <span className="hidden sm:inline">PROTHOTYPE </span>Lab
+              </span>
             </Link>
           </nav>
 
           {/* Right Controls: PT/EN + ⌘K */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div
               role="group"
               aria-label="Language"
-              className="flex items-center p-0.5 rounded-lg bg-[#121217] border border-white/[0.08] font-mono text-[11px]"
+              className="flex items-center p-0.5 rounded-lg bg-[#121217] border border-white/[0.08] font-mono text-[10px] sm:text-[11px]"
             >
               <button
                 type="button"
                 onClick={() => setLocale("pt")}
-                className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
+                className={`px-1.5 sm:px-2 py-1 rounded-md transition-colors cursor-pointer ${
                   locale === "pt"
                     ? "bg-white/12 text-white font-semibold"
                     : "text-zinc-500 hover:text-zinc-300"
@@ -101,7 +103,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setLocale("en")}
-                className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
+                className={`px-1.5 sm:px-2 py-1 rounded-md transition-colors cursor-pointer ${
                   locale === "en"
                     ? "bg-white/12 text-white font-semibold"
                     : "text-zinc-500 hover:text-zinc-300"
@@ -136,10 +138,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             initial={{ opacity: 0, y: 16, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#16161D] border border-[#FF5E1A]/40 text-sm text-white shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
+            className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:bottom-6 sm:right-6 z-50 flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-xl bg-[#16161D] border border-[#FF5E1A]/40 text-xs sm:text-sm text-white shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
           >
-            <Check className="w-4 h-4 text-[#FF5E1A]" />
-            <span>{toast}</span>
+            <Check className="w-4 h-4 text-[#FF5E1A] shrink-0" />
+            <span className="truncate">{toast}</span>
           </motion.div>
         )}
       </AnimatePresence>

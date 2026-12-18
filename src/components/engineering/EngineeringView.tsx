@@ -26,7 +26,7 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
-import { GithubIcon as Github, LinkedinIcon as Linkedin } from "@/components/BrandIcons";
+import { GithubIcon as Github } from "@/components/BrandIcons";
 import {
   CAPABILITIES,
   EDUCATION,
@@ -109,28 +109,28 @@ export function EngineeringView() {
       />
 
       {/* HERO SECTION */}
-      <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-20 sm:pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-20 pb-14 sm:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
           {/* Left Editorial Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 space-y-7"
+            className="lg:col-span-7 space-y-6 sm:space-y-7"
           >
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#121217] border border-white/[0.09] text-xs text-zinc-300">
-              <span className="relative flex h-2 w-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl sm:rounded-full bg-[#121217] border border-white/[0.09] text-[11px] sm:text-xs text-zinc-300 max-w-full">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span>{t(PROFILE.availability)}</span>
+              <span className="leading-snug">{t(PROFILE.availability)}</span>
             </div>
 
             <div className="space-y-3">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+              <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-zinc-400 leading-relaxed">
                 {PROFILE.fullName} · {t(PROFILE.role)}
               </p>
-              <h1 className="font-display text-4xl sm:text-5xl xl:text-[3.85rem] font-bold tracking-[-0.03em] leading-[1.03] text-white">
+              <h1 className="font-display text-[2.15rem] sm:text-5xl xl:text-[3.85rem] font-bold tracking-[-0.03em] leading-[1.06] sm:leading-[1.03] text-white">
                 {locale === "pt" ? (
                   <>
                     Construo software{" "}
@@ -151,15 +151,15 @@ export function EngineeringView() {
               </h1>
             </div>
 
-            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+            <p className="text-[15px] sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
               {t(PROFILE.bio)}
             </p>
 
             {/* Primary Actions */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF5E1A] hover:bg-[#ff7338] text-white text-sm font-semibold transition-all shadow-[0_0_28px_rgba(255,94,26,0.35)]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#FF5E1A] hover:bg-[#ff7338] text-white text-sm font-semibold transition-all shadow-[0_0_28px_rgba(255,94,26,0.35)]"
               >
                 <span>
                   {locale === "pt" ? "Explorar Projetos" : "Explore Projects"}
@@ -167,58 +167,51 @@ export function EngineeringView() {
                 <ArrowDownRight className="w-4 h-4" />
               </a>
 
-              <Link
-                href="/lab"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#14141A] hover:bg-[#1C1C25] border border-white/[0.11] text-zinc-100 text-sm font-medium transition-all"
-              >
-                <FlaskConical className="w-4 h-4 text-amber-400" />
-                <span>
-                  {locale === "pt"
-                    ? "Laboratório (PROTHOTYPE)"
-                    : "Interactive Lab (PROTHOTYPE)"}
-                </span>
-                <ArrowRight className="w-4 h-4 text-zinc-400" />
-              </Link>
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
+                <Link
+                  href="/lab"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-3 min-h-[44px] rounded-xl bg-[#14141A] hover:bg-[#1C1C25] border border-white/[0.11] text-zinc-100 text-xs sm:text-sm font-medium transition-all"
+                >
+                  <FlaskConical className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span className="truncate">
+                    {locale === "pt" ? "PROTHOTYPE Lab" : "PROTHOTYPE Lab"}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-zinc-400 hidden sm:inline shrink-0" />
+                </Link>
 
-              <a
-                href="/Pedro-Carlos-Teixeira-Neto-Curriculo.pdf"
-                download="Pedro-Carlos-Teixeira-Neto-Curriculo.pdf"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.1] text-zinc-200 hover:text-white text-sm font-medium transition-all"
-              >
-                <Download className="w-4 h-4 text-[#FF5E1A]" />
-                <span>{locale === "pt" ? "Currículo PDF" : "Resume PDF"}</span>
-              </a>
+                <a
+                  href="/Pedro-Carlos-Teixeira-Neto-Curriculo.pdf"
+                  download="Pedro-Carlos-Teixeira-Neto-Curriculo.pdf"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-3 min-h-[44px] rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.1] text-zinc-200 hover:text-white text-xs sm:text-sm font-medium transition-all"
+                >
+                  <Download className="w-4 h-4 text-[#FF5E1A] shrink-0" />
+                  <span className="truncate">
+                    {locale === "pt" ? "Currículo PDF" : "Resume PDF"}
+                  </span>
+                </a>
+              </div>
             </div>
 
             {/* Direct Contact Strip */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-white/[0.07] text-xs font-mono text-zinc-400">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-3 border-t border-white/[0.07] text-xs font-mono text-zinc-400">
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 py-1 hover:text-white transition-colors"
               >
-                <Github className="w-3.5 h-3.5" />
+                <Github className="w-3.5 h-3.5 shrink-0" />
                 github.com/PROTHOTYPE
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-              >
-                <Linkedin className="w-3.5 h-3.5" />
-                linkedin.com/in/pedrocartneto
               </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 hover:text-[#FF5E1A] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 py-1 hover:text-[#FF5E1A] transition-colors cursor-pointer break-all text-left"
               >
                 {copiedEmail ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-3.5 h-3.5 shrink-0" />
                 )}
                 {PROFILE.email}
               </button>
@@ -238,50 +231,50 @@ export function EngineeringView() {
           >
             <motion.div
               style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-              className="rounded-3xl bg-[#101015] hairline-strong p-6 sm:p-7 shadow-[0_28px_90px_rgba(0,0,0,0.75)] space-y-6"
+              className="rounded-2xl sm:rounded-3xl bg-[#101015] hairline-strong p-4 sm:p-7 shadow-[0_28px_90px_rgba(0,0,0,0.75)] space-y-5 sm:space-y-6"
             >
-              <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
-                <div>
+              <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-4">
+                <div className="min-w-0">
                   <div className="font-mono text-[10px] uppercase tracking-widest text-[#FF5E1A]">
                     {locale === "pt" ? "MODELO 01 · DOSSIÊ TÉCNICO" : "MODEL 01 · ENGINEER DOSSIER"}
                   </div>
-                  <div className="font-display font-bold text-lg text-white mt-0.5">
+                  <div className="font-display font-bold text-lg text-white mt-0.5 truncate">
                     {PROFILE.shortName}
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-zinc-300">
+                <span className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-zinc-300 shrink-0">
                   PT-BR · EN
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-[#15151C] hairline p-4">
-                  <div className="font-display text-2xl font-bold text-white">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="rounded-xl sm:rounded-2xl bg-[#15151C] hairline p-3 sm:p-4 min-w-0">
+                  <div className="font-display text-lg sm:text-2xl font-bold text-white">
                     {locale === "pt" ? "~3 Anos" : "~3 Years"}
                   </div>
-                  <div className="text-xs text-zinc-400 mt-1">
+                  <div className="text-[11px] sm:text-xs text-zinc-400 mt-1">
                     {locale === "pt"
                       ? "TI, Infra & Desenvolvimento"
                       : "IT Ops & Software Dev"}
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#15151C] hairline p-4">
-                  <div className="font-display text-2xl font-bold text-[#FF5E1A]">30+</div>
-                  <div className="text-xs text-zinc-400 mt-1">
+                <div className="rounded-xl sm:rounded-2xl bg-[#15151C] hairline p-3 sm:p-4 min-w-0">
+                  <div className="font-display text-lg sm:text-2xl font-bold text-[#FF5E1A]">30+</div>
+                  <div className="text-[11px] sm:text-xs text-zinc-400 mt-1">
                     {locale === "pt"
                       ? "Escolas municipais atendidas"
                       : "Municipal schools supported"}
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#15151C] hairline p-4">
-                  <div className="font-display text-xl font-bold text-white">Rust + TS</div>
-                  <div className="text-xs text-zinc-400 mt-1">
+                <div className="rounded-xl sm:rounded-2xl bg-[#15151C] hairline p-3 sm:p-4 min-w-0">
+                  <div className="font-display text-base sm:text-xl font-bold text-white">Rust + TS</div>
+                  <div className="text-[11px] sm:text-xs text-zinc-400 mt-1">
                     Tauri v2 · Axum · React · Expo
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#15151C] hairline p-4">
-                  <div className="font-display text-xl font-bold text-amber-400">SQL + Cloud</div>
-                  <div className="text-xs text-zinc-400 mt-1">
+                <div className="rounded-xl sm:rounded-2xl bg-[#15151C] hairline p-3 sm:p-4 min-w-0">
+                  <div className="font-display text-base sm:text-xl font-bold text-amber-400">SQL + Cloud</div>
+                  <div className="text-[11px] sm:text-xs text-zinc-400 mt-1">
                     PostgreSQL · Supabase · R2
                   </div>
                 </div>
@@ -346,13 +339,13 @@ export function EngineeringView() {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0">
             {filterOptions.map((opt) => (
               <button
                 key={opt.id}
                 type="button"
                 onClick={() => setFilter(opt.id)}
-                className={`px-3.5 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
+                className={`shrink-0 px-3.5 py-2.5 sm:py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
                   filter === opt.id
                     ? "bg-[#FF5E1A] text-white shadow-[0_0_20px_rgba(255,94,26,0.3)]"
                     : "bg-[#121217] text-zinc-400 border border-white/[0.08] hover:text-white hover:border-white/20"
@@ -365,7 +358,7 @@ export function EngineeringView() {
         </div>
 
         {/* 2-Column Case Study Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
           {visibleProjects.map((project, idx) => (
             <motion.div
               key={`${filter}-${project.id}`}
@@ -375,7 +368,7 @@ export function EngineeringView() {
             >
               <SpotlightCard
                 spotlightColor={`${project.accentHex}22`}
-                className="group h-full p-5 sm:p-6 flex flex-col justify-between"
+                className="group h-full p-4 sm:p-6 flex flex-col justify-between"
               >
                 <div className="space-y-5">
                   {/* Top visual */}
@@ -424,18 +417,18 @@ export function EngineeringView() {
                   </div>
 
                   {/* Metrics strip */}
-                  <div className="grid grid-cols-3 gap-2.5 pt-1">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
                     {project.metrics.map((metric, mIdx) => (
                       <div
                         key={mIdx}
-                        className="rounded-xl bg-[#0B0B0F] border border-white/[0.06] px-3 py-2.5"
+                        className="rounded-xl bg-[#0B0B0F] border border-white/[0.06] px-2.5 py-2 sm:px-3 sm:py-2.5 min-w-0"
                       >
-                        <div className="font-mono text-xs sm:text-sm font-semibold text-white">
+                        <div className="font-mono text-xs sm:text-sm font-semibold text-white truncate">
                           {typeof metric.value === "string"
                             ? metric.value
                             : t(metric.value)}
                         </div>
-                        <div className="text-[11px] text-zinc-500 truncate mt-0.5">
+                        <div className="text-[10px] sm:text-[11px] text-zinc-500 truncate mt-0.5">
                           {t(metric.label)}
                         </div>
                       </div>
@@ -659,7 +652,7 @@ export function EngineeringView() {
                       {locale === "pt" ? "Nativo" : "Native"}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2">
                     <span className="text-white">
                       {locale === "pt" ? "Inglês" : "English"}
                     </span>
@@ -749,44 +742,35 @@ export function EngineeringView() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="w-full md:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
             <a
               href="/Pedro-Carlos-Teixeira-Neto-Curriculo.pdf"
               download="Pedro-Carlos-Teixeira-Neto-Curriculo.pdf"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5E1A] hover:bg-[#ff7338] text-sm font-semibold text-white transition-colors shadow-[0_0_24px_rgba(255,94,26,0.3)]"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 min-h-[44px] rounded-xl bg-[#FF5E1A] hover:bg-[#ff7338] text-sm font-semibold text-white transition-colors shadow-[0_0_24px_rgba(255,94,26,0.3)]"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-4 h-4 shrink-0" />
               <span>{locale === "pt" ? "Baixar Currículo (PDF)" : "Download Resume (PDF)"}</span>
             </a>
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#14141A] hover:bg-[#1C1C26] border border-white/[0.1] text-sm text-white transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 min-h-[44px] rounded-xl bg-[#14141A] hover:bg-[#1C1C26] border border-white/[0.1] text-xs sm:text-sm text-white transition-colors cursor-pointer"
             >
-              <Mail className="w-4 h-4 text-[#FF5E1A]" />
-              <span>{PROFILE.email}</span>
+              <Mail className="w-4 h-4 text-[#FF5E1A] shrink-0" />
+              <span className="truncate">{PROFILE.email}</span>
               {copiedEmail ? (
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               ) : (
-                <Copy className="w-3.5 h-3.5 text-zinc-400" />
+                <Copy className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
               )}
             </button>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#14141A] hover:bg-[#1C1C26] border border-white/[0.1] text-sm text-zinc-200 transition-colors"
-            >
-              <Linkedin className="w-4 h-4 text-sky-400" />
-              LinkedIn
-            </a>
             <a
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#14141A] hover:bg-[#1C1C26] border border-white/[0.1] text-sm text-zinc-200 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 min-h-[44px] rounded-xl bg-[#14141A] hover:bg-[#1C1C26] border border-white/[0.1] text-sm text-zinc-200 transition-colors"
             >
-              <Github className="w-4 h-4" />
+              <Github className="w-4 h-4 shrink-0" />
               GitHub
             </a>
           </div>

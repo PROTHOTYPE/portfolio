@@ -31,15 +31,26 @@ html {
   background-color: var(--bg-obsidian);
   color: var(--ink-primary);
   color-scheme: dark;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--bg-obsidian);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 ::selection {

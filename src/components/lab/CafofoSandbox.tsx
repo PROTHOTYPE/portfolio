@@ -60,7 +60,7 @@ export function CafofoSandbox() {
       className="rounded-3xl bg-[#0D0D12] border border-red-500/20 overflow-hidden shadow-[0_28px_90px_rgba(0,0,0,0.75)]"
     >
       {/* Exhibit Header */}
-      <div className="px-6 py-5 border-b border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#101016]">
+      <div className="px-4 py-4 sm:px-6 sm:py-5 border-b border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#101016]">
         <div className="flex items-center gap-3.5">
           <div className="w-11 h-11 rounded-xl bg-[#16161E] border border-red-500/30 p-1.5 flex items-center justify-center">
             <img
@@ -126,7 +126,7 @@ export function CafofoSandbox() {
       </div>
 
       {/* Interactive Window Body */}
-      <div className="p-4 sm:p-6 bg-[#08080B]">
+      <div className="p-3 sm:p-6 bg-[#08080B]">
         <div className="rounded-2xl bg-[#101015] border border-white/[0.08] overflow-hidden">
           {/* Desktop Window Titlebar */}
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#09090C] border-b border-white/[0.06]">
@@ -152,9 +152,9 @@ export function CafofoSandbox() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Stage Area (16:9 + Participants) */}
-            <div className="lg:col-span-8 p-4 sm:p-5 space-y-4 border-b lg:border-b-0 lg:border-r border-white/[0.06]">
+            <div className="lg:col-span-8 p-3.5 sm:p-5 space-y-4 border-b lg:border-b-0 lg:border-r border-white/[0.06]">
               {/* 16:9 Stream Stage */}
-              <div className="relative aspect-[16/9] rounded-xl bg-[#07070A] border border-white/[0.07] overflow-hidden flex flex-col justify-between p-4">
+              <div className="relative min-h-[250px] sm:min-h-0 sm:aspect-[16/9] rounded-xl bg-[#07070A] border border-white/[0.07] overflow-hidden flex flex-col justify-between gap-3 p-3.5 sm:p-4">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0"
@@ -165,7 +165,7 @@ export function CafofoSandbox() {
                   }}
                 />
 
-                <div className="relative z-10 flex items-center justify-between text-[11px] font-mono">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 border border-white/10 text-zinc-200">
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
@@ -207,7 +207,7 @@ export function CafofoSandbox() {
                           ? "GAME DETECTOR · WINDOWS NATIVE"
                           : "SCREEN CAPTURE CRATE · DXGI"}
                       </div>
-                      <div className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                      <div className="font-display text-lg sm:text-3xl font-bold text-white mt-1">
                         {focusedUser === "predo"
                           ? "Rust Workspace + LiveKit Stage"
                           : "Valorant · 16:9 Fullscreen Capture"}
@@ -228,10 +228,15 @@ export function CafofoSandbox() {
                 </div>
 
                 {/* Stream Volume Bar (0-200%) */}
-                <div className="relative z-10 flex items-center justify-between gap-4 bg-black/60 backdrop-blur-md rounded-xl px-3.5 py-2 border border-white/[0.08]">
-                  <div className="flex items-center gap-2 text-xs font-mono text-zinc-300 shrink-0">
+                <div className="relative z-10 flex items-center justify-between gap-2.5 sm:gap-4 bg-black/60 backdrop-blur-md rounded-xl px-3 sm:px-3.5 py-2 border border-white/[0.08]">
+                  <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono text-zinc-300 shrink-0">
                     <Volume2 className="w-3.5 h-3.5 text-red-400" />
-                    <span>{locale === "pt" ? "Ganho Stream" : "Stream Gain"}</span>
+                    <span className="hidden sm:inline">
+                      {locale === "pt" ? "Ganho Stream" : "Stream Gain"}
+                    </span>
+                    <span className="sm:hidden">
+                      {locale === "pt" ? "Ganho" : "Gain"}
+                    </span>
                   </div>
                   <input
                     type="range"

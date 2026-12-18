@@ -14,7 +14,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import { GithubIcon as Github, LinkedinIcon as Linkedin } from "@/components/BrandIcons";
+import { GithubIcon as Github } from "@/components/BrandIcons";
 import { PROFILE, PROJECTS } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -120,14 +120,6 @@ export function CommandPalette() {
         hint: "↗",
         icon: <Github className="w-4 h-4 text-zinc-300" />,
         run: () => window.open(PROFILE.github, "_blank", "noopener,noreferrer"),
-      },
-      {
-        id: "open-linkedin",
-        group: isPt ? "Contato & Links" : "Contact & Links",
-        label: "LinkedIn — linkedin.com/in/pedrocartneto",
-        hint: "↗",
-        icon: <Linkedin className="w-4 h-4 text-sky-400" />,
-        run: () => window.open(PROFILE.linkedin, "_blank", "noopener,noreferrer"),
       },
     ];
     return list;

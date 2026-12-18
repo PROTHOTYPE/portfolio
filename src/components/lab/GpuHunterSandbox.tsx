@@ -127,7 +127,7 @@ export function GpuHunterSandbox() {
       className="rounded-3xl bg-[#0D0D12] border border-amber-500/25 overflow-hidden shadow-[0_28px_90px_rgba(0,0,0,0.75)]"
     >
       {/* Header */}
-      <div className="px-6 py-5 border-b border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#101016]">
+      <div className="px-4 py-4 sm:px-6 sm:py-5 border-b border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#101016]">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-xs text-amber-400">EXHIBIT 04</span>
@@ -170,7 +170,7 @@ export function GpuHunterSandbox() {
       </div>
 
       {/* Console Body */}
-      <div className="p-4 sm:p-6 bg-[#080809] space-y-4">
+      <div className="p-3 sm:p-6 bg-[#080809] space-y-4">
         {/* Guardrail Toggles */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#111116] border border-white/[0.07] p-3.5">
           <div className="flex flex-wrap items-center gap-2">
@@ -246,7 +246,7 @@ export function GpuHunterSandbox() {
                     : "bg-red-950/15 border-red-500/20 opacity-65"
                 }`}
               >
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex flex-col sm:flex-row items-start justify-between gap-2.5">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
                       <Cpu className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -254,7 +254,7 @@ export function GpuHunterSandbox() {
                         {offer.title}
                       </span>
                     </div>
-                    <div className="font-mono text-[10px] text-zinc-500 mt-1 flex items-center gap-2">
+                    <div className="font-mono text-[10px] text-zinc-500 mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span>{offer.source}</span>
                       <span>·</span>
                       <span>
@@ -263,7 +263,7 @@ export function GpuHunterSandbox() {
                     </div>
                   </div>
 
-                  <div className="text-right shrink-0">
+                  <div className="w-full sm:w-auto flex sm:block items-center justify-between sm:text-right shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-white/[0.05]">
                     <div className="font-mono text-sm font-bold text-white">
                       R$ {offer.price.toLocaleString("pt-BR")}
                     </div>

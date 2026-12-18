@@ -59,7 +59,6 @@ export const PROFILE = {
   handle: "PROTHOTYPE",
   email: "pedroteixeiraneto20@gmail.com",
   github: "https://github.com/PROTHOTYPE",
-  linkedin: "https://www.linkedin.com/in/pedrocartneto",
   location: {
     pt: "Natal / Touros, RN — Brasil (Remoto, Híbrido ou Presencial)",
     en: "Natal / Touros, RN — Brazil (Remote, Hybrid or On-site)",

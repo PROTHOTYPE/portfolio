@@ -50,15 +50,15 @@ export function ProjectModal() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={closeProject}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md p-0 sm:p-6"
         >
           <motion.article
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0D0D11] hairline-strong shadow-[0_32px_120px_rgba(0,0,0,0.9)]"
+            className="relative w-full max-w-4xl max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#0D0D11] hairline-strong shadow-[0_32px_120px_rgba(0,0,0,0.9)]"
           >
             {/* Top accent bar */}
             <div
@@ -69,7 +69,7 @@ export function ProjectModal() {
             />
 
             {/* Sticky modal header */}
-            <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-white/[0.07] bg-[#0D0D11]/95 backdrop-blur-xl px-6 py-4">
+            <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-white/[0.07] bg-[#0D0D11]/95 backdrop-blur-xl px-4 py-3.5 sm:px-6 sm:py-4">
               <div className="flex items-center gap-3 min-w-0">
                 {activeProject.logo ? (
                   <div
@@ -121,9 +121,9 @@ export function ProjectModal() {
               </button>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-8">
+            <div className="p-4 sm:p-8 space-y-6 sm:space-y-8">
               {/* Summary + Action links */}
-              <div className="space-y-5">
+              <div className="space-y-4 sm:space-y-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
                     className="inline-flex items-center gap-1.5 font-mono text-[11px] px-3 py-1 rounded-full border"
@@ -143,23 +143,23 @@ export function ProjectModal() {
                   </span>
                 </div>
 
-                <p className="text-base sm:text-lg text-zinc-200 leading-relaxed">
+                <p className="text-sm sm:text-lg text-zinc-200 leading-relaxed">
                   <RichText text={t(activeProject.summary)} />
                 </p>
 
                 {/* Metrics row */}
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
                   {activeProject.metrics.map((metric, mIdx) => (
                     <div
                       key={mIdx}
-                      className="rounded-xl bg-[#131319] hairline p-3.5 sm:p-4"
+                      className="rounded-xl bg-[#131319] hairline p-2.5 sm:p-4 min-w-0"
                     >
-                      <div className="font-display text-lg sm:text-2xl font-bold text-white">
+                      <div className="font-display text-sm sm:text-2xl font-bold text-white truncate">
                         {typeof metric.value === "string"
                           ? metric.value
                           : t(metric.value)}
                       </div>
-                      <div className="text-xs text-zinc-400 mt-0.5">
+                      <div className="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-snug">
                         {t(metric.label)}
                       </div>
                     </div>

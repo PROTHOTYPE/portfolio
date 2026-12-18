@@ -83,7 +83,7 @@ export function PrismaSandbox() {
       className="rounded-3xl bg-[#0D0D12] border border-blue-500/20 overflow-hidden shadow-[0_28px_90px_rgba(0,0,0,0.75)]"
     >
       {/* Header */}
-      <div className="px-6 py-5 border-b border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#101016]">
+      <div className="px-4 py-4 sm:px-6 sm:py-5 border-b border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#101016]">
         <div className="flex items-center gap-3.5">
           <div className="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
             <img
@@ -111,7 +111,7 @@ export function PrismaSandbox() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex p-0.5 rounded-lg bg-[#09090D] border border-white/[0.08] font-mono text-[11px]">
+          <div className="hidden md:flex p-0.5 rounded-lg bg-[#09090D] border border-white/[0.08] font-mono text-[11px]">
             <button
               type="button"
               onClick={() => setViewport("web")}
@@ -149,7 +149,7 @@ export function PrismaSandbox() {
       </div>
 
       {/* Frosted Institutional Light Preview inside Dark Studio Frame */}
-      <div className="p-4 sm:p-6 bg-[#080A10] flex justify-center">
+      <div className="p-3 sm:p-6 bg-[#080A10] flex justify-center">
         <div
           className={`transition-all duration-300 rounded-2xl overflow-hidden border border-blue-200/30 bg-gradient-to-br from-[#F4F6FA] via-[#EEF3FC] to-[#FEF9E7] text-slate-900 shadow-2xl ${
             viewport === "mobile" ? "w-full max-w-[360px]" : "w-full"

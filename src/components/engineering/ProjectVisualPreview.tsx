@@ -68,9 +68,9 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 border-t border-white/[0.06] pt-2.5">
-          <span>TAURI v2 · AXUM · LIVEKIT · R2</span>
-          <span className="text-zinc-300">cafofo.pages.dev</span>
+        <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-zinc-500 border-t border-white/[0.06] pt-2.5">
+          <span className="truncate">TAURI v2 · AXUM · LIVEKIT · R2</span>
+          <span className="text-zinc-300 shrink-0">cafofo.pages.dev</span>
         </div>
       </div>
     );
@@ -90,8 +90,8 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
           </span>
         </div>
 
-        <div className="relative z-10 flex items-center gap-4 my-1">
-          <div className="w-20 h-20 rounded-2xl bg-white p-2.5 shadow-[0_12px_32px_rgba(37,99,235,0.28)] shrink-0 flex items-center justify-center">
+        <div className="relative z-10 flex items-center gap-3 sm:gap-4 my-1">
+          <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-white p-2 sm:p-2.5 shadow-[0_12px_32px_rgba(37,99,235,0.28)] shrink-0 flex items-center justify-center">
             <img
               src="/projects/prisma-logo.png"
               alt="PRISMA"
@@ -99,11 +99,11 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
             />
           </div>
           <div className="flex-1 space-y-2 min-w-0">
-            <div className="rounded-xl bg-[#F4F6FA] text-slate-900 p-2.5 shadow-lg">
-              <div className="flex items-center justify-between text-[10px] font-mono text-blue-700 font-semibold">
+            <div className="rounded-xl bg-[#F4F6FA] text-slate-900 p-2 sm:p-2.5 shadow-lg">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono text-blue-700 font-semibold">
                 <span className="flex items-center gap-1">
-                  <FileText className="w-3 h-3" />
-                  {locale === "pt" ? "RELATÓRIO ANUAL A4" : "ANNUAL A4 PDF"}
+                  <FileText className="w-3 h-3 shrink-0" />
+                  {locale === "pt" ? "RELATÓRIO A4" : "ANNUAL A4 PDF"}
                 </span>
                 <span className="text-amber-600">
                   {locale === "pt" ? "15 SETORES" : "15 SECTORS"}
@@ -114,17 +114,17 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
                 <span className="h-1.5 w-8 rounded-full bg-amber-400" />
                 <span className="h-1.5 w-4 rounded-full bg-slate-300" />
               </div>
-              <div className="mt-1 flex justify-between text-[10px] text-slate-600">
-                <span>{locale === "pt" ? "Ofícios + Demandas" : "Letters + Tasks"}</span>
-                <span className="font-semibold text-slate-900">RBAC · TI</span>
+              <div className="mt-1 flex items-center justify-between gap-2 text-[10px] text-slate-600">
+                <span className="truncate">{locale === "pt" ? "Ofícios + Demandas" : "Letters + Tasks"}</span>
+                <span className="font-semibold text-slate-900 shrink-0">RBAC · TI</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-[10px] font-mono text-blue-200/60 border-t border-white/[0.08] pt-2.5">
-          <span>EXPO · REACT NATIVE WEB · SUPABASE</span>
-          <span className="text-amber-300">30+ {locale === "pt" ? "Escolas" : "Schools"}</span>
+        <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-blue-200/60 border-t border-white/[0.08] pt-2.5">
+          <span className="truncate">EXPO · REACT NATIVE WEB · SUPABASE</span>
+          <span className="text-amber-300 shrink-0">30+ {locale === "pt" ? "Escolas" : "Schools"}</span>
         </div>
       </div>
     );
@@ -153,12 +153,12 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 border-t border-white/[0.07] pt-2">
-          <span className="inline-flex items-center gap-1 text-sky-300">
-            <Sparkles className="w-3 h-3" />
+        <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-zinc-400 border-t border-white/[0.07] pt-2">
+          <span className="inline-flex items-center gap-1 text-sky-300 truncate">
+            <Sparkles className="w-3 h-3 shrink-0" />
             {locale === "pt" ? "Capturas reais Win11" : "Real Win11 captures"}
           </span>
-          <span>&lt; 25 MB RAM · WEBVIEW2</span>
+          <span className="shrink-0">&lt; 25 MB · WEBVIEW2</span>
         </div>
       </div>
     );
@@ -200,9 +200,9 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 border-t border-white/[0.07] pt-2">
-        <span>0 TOKENS LOCAL + AI BROWSER INGEST</span>
-        <span className="text-amber-400">&lt; R$ 3.000</span>
+      <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-zinc-500 border-t border-white/[0.07] pt-2">
+        <span className="truncate">0 TOKENS LOCAL + AI INGEST</span>
+        <span className="text-amber-400 shrink-0">&lt; R$ 3.000</span>
       </div>
     </div>
   );
