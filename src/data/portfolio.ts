@@ -706,7 +706,7 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export const EDUCATION = [
   {
-    period: { pt: "2021 — 2026 (Trancado)", en: "2021 — 2026 (On Hold)" },
+    period: { pt: "2021 — 2026", en: "2021 — 2026" },
     degree: {
       pt: "Bacharelado em Ciências e Tecnologia · Eng. de Computação",
       en: "B.S. in Science & Technology · Computer Engineering Track",
